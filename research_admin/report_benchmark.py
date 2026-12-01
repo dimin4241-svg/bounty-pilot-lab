@@ -6,9 +6,23 @@ from pathlib import Path
 
 LABELS = {"supported", "refuted", "unresolved"}
 
+def _unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("Repeated JSON object key")
+        result[key] = value
+    return result
+
+
+def _reject_constant(_value):
+    raise ValueError("Nonstandard JSON numeric constant")
+
+
 def load(path, allow_empty=False):
     with Path(path).open(encoding="utf-8") as stream:
-        data = json.load(stream)
+        data = json.load(stream, object_pairs_hook=_unique_object,
+                         parse_constant=_reject_constant)
     if not isinstance(data,list) or (not data and not allow_empty):
         raise ValueError("Expected a nonempty JSON list")
     return data

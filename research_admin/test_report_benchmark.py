@@ -4,7 +4,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
-from report_benchmark import score, compare, adjudicate
+from report_benchmark import score, compare, adjudicate, load
 
 TASKS=[
     {"id":"a","question":"Was the order delivered?","documents":{"d":"Delivery confirmed."}},
@@ -133,6 +133,24 @@ class BenchmarkTests(unittest.TestCase):
             run = subprocess.run(base + [files["full"], "--require-complete"],
                                  capture_output=True, text=True, timeout=15)
             self.assertEqual(run.returncode, 0, run.stderr)
+
+    def test_ambiguous_json_rejected_at_all_object_levels(self):
+        with tempfile.TemporaryDirectory() as directory:
+            p = Path(directory) / "input.json"
+            for payload in (
+                '[{"id":"a","id":"b"}]',
+                '[{"documents":{"d":"first","d":"second"}}]',
+                '[{"value":NaN}]',
+                '[{"value":Infinity}]',
+                '[{"value":-Infinity}]',
+            ):
+                with self.subTest(payload=payload):
+                    p.write_text(payload, encoding="utf-8")
+                    with self.assertRaises(ValueError):
+                        load(p)
+            p.write_text('[{"id":"a","documents":{"d":"Text"}}]', encoding="utf-8")
+            self.assertEqual(load(p), [{"id":"a","documents":{"d":"Text"}}])
+
 
 if __name__=="__main__":
     unittest.main()

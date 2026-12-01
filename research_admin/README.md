@@ -184,3 +184,6 @@ records independent of record order and JSON formatting. They are not
 signatures or proof that answers were frozen before the reference was seen.
 Keep private inputs and fingerprints private. No provider or target access
 is performed.
+
+The documentation evaluator rejects duplicate JSON object keys at every nesting
+level, and nonstandard NaN/Infinity constants, before scoring or hashing.
