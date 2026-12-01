@@ -31,7 +31,7 @@ source and trace evidence must be independently verified. See
 
 ## Repository status — 26 November 2026
 
-The current package metadata is **0.60.1**. Administrative maintenance is now on main; it is not a new validated release. Use the exact Git commit when identifying a checkout. Historical release notes below describe earlier changes, not the current release.
+The current package metadata is **0.60.2** (evidence-review maintenance). See [CHANGELOG](CHANGELOG.md) for the exact changes and validation scope. The maintenance tests do not establish improved model accuracy or vulnerability discovery. Use the exact Git commit when identifying a checkout.
 
 | Area | Reference |
 | --- | --- |

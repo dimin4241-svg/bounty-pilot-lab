@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.60.2 — model-neutral evidence-review maintenance
+
+- Restore the entrypoint size limits by moving existing detailed Web route
+  instructions to `references/web-route-details.md`; preserve the existing
+  authorization, isolation and finding-status gates.
+- Add `references/model-evidence-quality.md` for evidence citations, explicit
+  uncertainty, independent review and private context handoffs. It does not
+  add new discovery, execution or target-interaction capabilities.
+- Add 12 public fictional documentation-review exercises and regression tests.
+  The standalone administrative evaluator now distinguishes full-dataset
+  completion from review of submitted answers, supports strict completeness,
+  fingerprints canonical inputs and rejects ambiguous JSON object keys and
+  nonstandard numeric constants.
+- All four GitHub Actions workflows passed for the merged maintenance tree
+  (PR #89, head a64cc410); the main synthetic suite ran 2,242 tests including
+  seven skips. Administrative tests passed 83/83 on Python 3.11 and 3.12.
+  These are infrastructure and fictional-record tests, not measurements of
+  model accuracy or vulnerability discovery. No independent model trial or
+  improved bounty outcome is claimed.
+
 ## 0.60.1 — pinned offline proof gates for argument binding and specifications
 
 - New `web-evidence-gates argument-binding` checks exact pinned Java/Smali

@@ -4,6 +4,17 @@ The release-by-release guidance for the optional lab tools, moved out of `SKILL.
 workflow reads first. `SKILL.md` keeps an index; read the section for a tool before running it.
 Every rule here still applies: nothing below is weaker for living in a reference file.
 
+### Experimental Lab 0.60.2 — evidence-review maintenance
+
+Read `references/model-evidence-quality.md` for model-neutral review,
+citations, uncertainty and private handoffs. The detailed existing Web
+routes now live in `references/web-route-details.md`. This maintenance
+release introduces no new discovery or execution capability. The separate
+repository-only administrative evaluator supports public fictional review
+exercises, strict completeness and canonical input fingerprints; it is not
+a prerequisite for the installed skill. No measured improvement in model
+accuracy or vulnerability discovery is claimed.
+
 ### Experimental Lab 0.60.0 — DOM-XSS tracing, scheme-guard check, proof scaffold
 
 Read `references/hunt-agents/web-frontend-agent.md`: its sink inventory step
