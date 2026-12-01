@@ -187,3 +187,39 @@ is performed.
 
 The documentation evaluator rejects duplicate JSON object keys at every nesting
 level, and nonstandard NaN/Infinity constants, before scoring or hashing.
+
+## Manual release provenance and review coverage accounting
+
+`review_coverage.py` compares a privately supplied inventory with manually
+documented file review records. It never reads target code, enumerates
+files, checks live deployments or validates the technical content of a review.
+Use the existing independently reviewed release evidence and approved scope.
+The JSON manifest fields are:
+
+- `schema_version`: 1; `scope_ref` and `inventory_basis`: nonempty references.
+- `components`: list of objects with `id`, `checkout_revision`,
+  `deployed_revision` (null if unknown), `evidence_ref` (null if absent),
+  `observed_at` (timezone-aware timestamp or null), and `inventory`
+  (complete/partial/unknown, explicitly attested by the operator).
+- `units`: list of objects with `component`, exact relative file `path`,
+  `sha256`, `scope` (included/excluded/unknown) and `scope_ref`.
+
+The separate reviews file is a JSON list of `component`, `path`, `sha256`,
+`revision`, `status` (reviewed/partial/blocked), `reviewer` and `review_ref`.
+Revisions are full lowercase Git SHA-1 or SHA-256 commit IDs; no matching
+revision can be inferred for deployments without that mapping. File digests
+are lowercase SHA-256. Use only independently approved, private records.
+
+```sh
+python3 research_admin/review_coverage.py "$HOME/private/inventory.json" "$HOME/private/reviews.json" --as-of 2026-12-01T10:00:00+05:00 --max-age-hours 24
+```
+
+The example date is illustrative; provide the actual review timestamp.
+The default evidence-age threshold is 24 hours; configure it according to
+the approved review policy. This is a declared time check, not a live check.
+Exit 0 means matching documented provenance, inventory and review records;
+1 means incomplete documentation, and 2 means invalid input. A complete
+inventory attestation and every evidence reference are supplied by the
+operator and are not authenticated by this tool. 100% file record coverage
+is not 100% behavioral coverage or proof of security. Keep all inputs and
+outputs outside the public repository.

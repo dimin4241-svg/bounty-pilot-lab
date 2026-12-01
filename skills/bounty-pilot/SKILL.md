@@ -45,6 +45,14 @@ Read `references/model-evidence-quality.md` for model-neutral evidence review,
 context handoffs and calibration before final adjudication. This reference
 never authorizes new target interaction or changes a finding status.
 
+## Review provenance and completeness (all routes)
+
+Read `references/review-provenance-coverage.md` before reviewing a deployed
+release and before declaring a review complete. Freeze the authorized inventory,
+distinguish checkout identity from deployment identity, and retain every
+unreviewed or stale unit. Budget exhaustion means partial review, not
+completion. The existing deployment and evidence gates remain authoritative.
+
 ## Start and choose exactly one primary route
 
 1. If the user supplies a repository, pin a separate checkout at a known
