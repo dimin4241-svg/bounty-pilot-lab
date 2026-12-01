@@ -170,3 +170,17 @@ The public answer key is used by unit tests and is not blind. No model was run
 to produce these test inputs. For actual comparisons use new private fictional
 questions, freeze answers before revealing the key, and record matching budgets.
 This exercise does not measure vulnerability discovery, exploitability or payout.
+
+### Strict completeness and input fingerprints
+
+Add `--require-complete` to any scoring, comparison or independent-review
+command to reject missing answers or unresolved manual reviews (exit 1).
+For backward compatibility, `review_complete` still means all submitted
+answers received final reviews; `dataset_review_complete` additionally
+requires every case to be answered. `comparison_complete` requires both
+arms to answer every case. A complete run is not necessarily a correct run.
+The task, reference and answer SHA-256 values identify canonical parsed
+records independent of record order and JSON formatting. They are not
+signatures or proof that answers were frozen before the reference was seen.
+Keep private inputs and fingerprints private. No provider or target access
+is performed.
