@@ -41,6 +41,10 @@ in a private run directory **outside** the repository and this skill.
 - Record unknown facts and test failures as unknown, not as evidence of
   safety or a security bug. Preserve exact source revision and program rules.
 
+Read `references/model-evidence-quality.md` for model-neutral evidence review,
+context handoffs and calibration before final adjudication. This reference
+never authorizes new target interaction or changes a finding status.
+
 ## Start and choose exactly one primary route
 
 1. If the user supplies a repository, pin a separate checkout at a known
