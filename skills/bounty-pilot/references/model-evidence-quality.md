@@ -110,6 +110,12 @@ discovery rate, exploitability, bounty acceptance, or payout. A small or public
 synthetic set cannot prove generalization; reserve a separate private holdout
 of harmless review cases and never expose its expected answers to models.
 
+The repository's optional standalone administrative evaluator has public Q01–Q12
+exercise inputs in `research_admin/fixtures/evidence_review_tasks.json` and a
+separate public answer key. See `research_admin/README.md` in the repository.
+These are open calibration examples, never a blind model evaluation. The
+installed skill does not require the administrative utilities.
+
 ## 5. Final review output
 
 Provide a short private summary of the verified observations, their limits,
