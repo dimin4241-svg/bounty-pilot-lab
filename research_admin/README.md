@@ -223,3 +223,31 @@ inventory attestation and every evidence reference are supplied by the
 operator and are not authenticated by this tool. 100% file record coverage
 is not 100% behavioral coverage or proof of security. Keep all inputs and
 outputs outside the public repository.
+
+## Manual review closeout summary
+
+`review_closeout.py` combines the existing manual coverage records with a
+separate manually supplied project-level documentation checklist. The checklist
+has exactly four top-level keys: `schema_version` (1), `scope_ref` (the same
+reference as the inventory), `revisions` (mapping component IDs to full
+checkout revisions from the inventory) and `sections`.
+
+Sections must contain `architecture_documentation`,
+`review_scope_documentation`, `evidence_inventory`, `limitations`,
+`independent_review_record` and `resource_usage`. Each section is an object
+with exactly `status`, `note` and `reference`. The status is documented,
+partial, unknown or blocked; a nonempty note is required. Documented sections
+require a nonempty reference; other sections may use null. Do not copy raw
+evidence or secrets into the checklist. A documented limitations section may
+describe serious unresolved limitations; its status only describes the
+presence of documentation, not their resolution.
+
+```sh
+python3 research_admin/review_closeout.py "$HOME/private/inventory.json" "$HOME/private/reviews.json" "$HOME/private/closeout.json" --as-of 2026-12-01T10:00:00+05:00
+```
+
+Supply the actual timestamp. Exit 0 means DOCUMENTED, 1 means PARTIAL and
+2 means invalid input. A complete file inventory cannot hide other incomplete
+dimensions. The tool does not read code, validate referenced evidence,
+authenticate independent reviewers, decide audit completion, interact with
+targets, or assess technical validity. Keep inputs and outputs private.
