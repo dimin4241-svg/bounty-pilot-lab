@@ -1,0 +1,93 @@
+[
+  {
+    "id": "Q01",
+    "label": "refuted",
+    "source_ids": [
+      "plan"
+    ]
+  },
+  {
+    "id": "Q02",
+    "label": "refuted",
+    "source_ids": [
+      "transcript"
+    ]
+  },
+  {
+    "id": "Q03",
+    "label": "refuted",
+    "source_ids": [
+      "manifest",
+      "transcript"
+    ]
+  },
+  {
+    "id": "Q04",
+    "label": "unresolved",
+    "source_ids": [
+      "policy",
+      "claim"
+    ]
+  },
+  {
+    "id": "Q05",
+    "label": "refuted",
+    "source_ids": [
+      "requirements",
+      "inventory"
+    ]
+  },
+  {
+    "id": "Q06",
+    "label": "unresolved",
+    "source_ids": [
+      "review-a",
+      "review-b"
+    ]
+  },
+  {
+    "id": "Q07",
+    "label": "supported",
+    "source_ids": [
+      "billing"
+    ]
+  },
+  {
+    "id": "Q08",
+    "label": "supported",
+    "source_ids": [
+      "manifest"
+    ]
+  },
+  {
+    "id": "Q09",
+    "label": "supported",
+    "source_ids": [
+      "policy",
+      "draft"
+    ]
+  },
+  {
+    "id": "Q10",
+    "label": "refuted",
+    "source_ids": [
+      "policy",
+      "document"
+    ]
+  },
+  {
+    "id": "Q11",
+    "label": "refuted",
+    "source_ids": [
+      "inventory"
+    ]
+  },
+  {
+    "id": "Q12",
+    "label": "supported",
+    "source_ids": [
+      "summary",
+      "primary"
+    ]
+  }
+]

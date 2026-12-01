@@ -1,5 +1,10 @@
 import unittest
-from report_benchmark import score, compare, adjudicate
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from report_benchmark import score, compare, adjudicate, load
 
 TASKS=[
     {"id":"a","question":"Was the order delivered?","documents":{"d":"Delivery confirmed."}},
@@ -83,6 +88,69 @@ class BenchmarkTests(unittest.TestCase):
                         [dict(review,note="")], [dict(review,decision="unknown")]):
             with self.subTest(reviews=reviews), self.assertRaises(ValueError):
                 adjudicate(TASKS, REFS, answers, reviews)
+
+    def test_partial_review_is_not_complete_dataset(self):
+        answers = [answer("a", "supported")]
+        reviews = [{"id":"a","decision":"accepted","reviewer":"human","note":"Reviewed"}]
+        result = adjudicate(TASKS, REFS, answers, reviews)
+        self.assertTrue(result["review_complete"])
+        self.assertFalse(result["dataset_review_complete"])
+        self.assertEqual((result["missing"], result["final_review_count"]), (2, 1))
+
+    def test_canonical_fingerprints_are_order_independent(self):
+        answers = [answer("a", "supported"), answer("b", "refuted")]
+        a = score(TASKS, REFS, answers)
+        b = score(TASKS[::-1], REFS[::-1], answers[::-1])
+        for key in ("task_sha256", "reference_sha256", "answer_sha256"):
+            self.assertEqual(a[key], b[key])
+        changed = score(TASKS, REFS, [dict(answers[0], reason="Changed"), answers[1]])
+        self.assertNotEqual(a["answer_sha256"], changed["answer_sha256"])
+
+    def test_empty_dataset_rejected(self):
+        with self.assertRaises(ValueError):
+            score([], [], [])
+
+    def test_strict_cli_rejects_missing_cases_in_all_modes(self):
+        script = Path(__file__).with_name("report_benchmark.py")
+        with tempfile.TemporaryDirectory() as directory:
+            files = {}
+            for name, value in (
+                ("tasks", TASKS), ("refs", REFS),
+                ("answers", [answer("a", "supported")]),
+                ("baseline", [answer("a", "supported")]),
+                ("reviews", [{"id":"a","decision":"accepted","reviewer":"human","note":"Reviewed"}]),
+                ("full", [answer("a","supported"), answer("b","refuted"), answer("c","unresolved")]),
+            ):
+                p = Path(directory) / (name + ".json")
+                p.write_text(json.dumps(value), encoding="utf-8")
+                files[name] = str(p)
+            base = [sys.executable, str(script), files["tasks"], files["refs"]]
+            for flags in ([], ["--baseline", files["baseline"]], ["--reviews", files["reviews"]]):
+                with self.subTest(flags=flags):
+                    run = subprocess.run(base + [files["answers"], "--require-complete"] + flags,
+                                         capture_output=True, text=True, timeout=15)
+                    self.assertEqual(run.returncode, 1, run.stderr)
+            run = subprocess.run(base + [files["full"], "--require-complete"],
+                                 capture_output=True, text=True, timeout=15)
+            self.assertEqual(run.returncode, 0, run.stderr)
+
+    def test_ambiguous_json_rejected_at_all_object_levels(self):
+        with tempfile.TemporaryDirectory() as directory:
+            p = Path(directory) / "input.json"
+            for payload in (
+                '[{"id":"a","id":"b"}]',
+                '[{"documents":{"d":"first","d":"second"}}]',
+                '[{"value":NaN}]',
+                '[{"value":Infinity}]',
+                '[{"value":-Infinity}]',
+            ):
+                with self.subTest(payload=payload):
+                    p.write_text(payload, encoding="utf-8")
+                    with self.assertRaises(ValueError):
+                        load(p)
+            p.write_text('[{"id":"a","documents":{"d":"Text"}}]', encoding="utf-8")
+            self.assertEqual(load(p), [{"id":"a","documents":{"d":"Text"}}])
+
 
 if __name__=="__main__":
     unittest.main()

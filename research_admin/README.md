@@ -152,3 +152,38 @@ python3 research_admin/report_benchmark.py tasks.json references.json answers.js
 The output distinguishes the structural score from the manually reviewed score. Missing and uncertain reviews are not accepted; skipped tasks remain in the denominator. Exit 1 indicates incomplete manual review. Reviewer identity and independence are procedural, not authenticated by the checker. This option is for generic documentation exercises; it does not grade the validity of a security finding or automate a technical investigation.
 
 For a fair documentation comparison, use new private questions and a fixed reference set, the same input and time constraints, and a human reviewer who is unaware of the participant identity. Record both scores, missing reviews, cost and limitations. Do not use the public answer key as evidence of model performance.
+
+## Public evidence-review exercises
+
+`fixtures/evidence_review_tasks.json` contains 12 fictional records corresponding
+to Q01–Q12 in the skill's model-evidence-quality reference. The public answer key
+is separate in `fixtures/evidence_review_references.json`. Use the existing offline
+evaluator, not a new execution or discovery engine:
+
+```sh
+python3 research_admin/report_benchmark.py research_admin/fixtures/evidence_review_tasks.json research_admin/fixtures/evidence_review_references.json "$HOME/private/answers.json"
+```
+
+The evaluator tests label agreement and citation-ID completeness only. Use its
+existing `--reviews` option for independent manual judgment of explanations.
+The public answer key is used by unit tests and is not blind. No model was run
+to produce these test inputs. For actual comparisons use new private fictional
+questions, freeze answers before revealing the key, and record matching budgets.
+This exercise does not measure vulnerability discovery, exploitability or payout.
+
+### Strict completeness and input fingerprints
+
+Add `--require-complete` to any scoring, comparison or independent-review
+command to reject missing answers or unresolved manual reviews (exit 1).
+For backward compatibility, `review_complete` still means all submitted
+answers received final reviews; `dataset_review_complete` additionally
+requires every case to be answered. `comparison_complete` requires both
+arms to answer every case. A complete run is not necessarily a correct run.
+The task, reference and answer SHA-256 values identify canonical parsed
+records independent of record order and JSON formatting. They are not
+signatures or proof that answers were frozen before the reference was seen.
+Keep private inputs and fingerprints private. No provider or target access
+is performed.
+
+The documentation evaluator rejects duplicate JSON object keys at every nesting
+level, and nonstandard NaN/Infinity constants, before scoring or hashing.
